@@ -1,0 +1,40 @@
+#!/bin/bash
+set -euo pipefail
+
+if [[ ! -e ~/Desktop/steamdeck-dummy-app.desktop ]]; then
+    echo "No dummy app shortcut found"
+    exit 1
+fi
+
+DUMMY_ID="$(grep Exec=steam ~/Desktop/steamdeck-dummy-app.desktop | rev | cut -d '/' -f 1 | rev)"
+
+# Find the XWayland display and XAUTHORITY cookie as the deck user
+XAUTH=$(find /run/user/1000/xauth_* 2>/dev/null | head -n 1)
+
+if [[ -z "$XAUTH" ]]; then
+    echo "XAUTHORITY not found"
+    exit 1
+fi
+
+for d in :1 :0; do
+    if sudo -u deck XDG_RUNTIME_DIR=/run/user/1000 XAUTHORITY="$XAUTH" DISPLAY=$d xprop -root GAMESCOPE_FOCUSED_APP >/dev/null 2>&1; then
+        GAME_DISPLAY=$d
+        break
+    fi
+done
+
+# Grab the currently focused game ID (works for both Steam & Non-Steam games)
+PREV_APP=""
+if [ -n "${GAME_DISPLAY:-}" ]; then
+    PREV_APP=$(sudo -u deck XDG_RUNTIME_DIR=/run/user/1000 XAUTHORITY="$XAUTH" DISPLAY=$GAME_DISPLAY xprop -root GAMESCOPE_FOCUSED_APP 2>/dev/null | awk -F'= ' '{print $2}')
+fi
+
+# Launch your dummy app using your working command to trigger the resolution switch
+sudo -u deck XDG_RUNTIME_DIR=/run/user/1000 steam "steam://rungameid/${DUMMY_ID}" >/dev/null 2>&1 &
+
+# Snap focus straight back to your running game (bypassing the dummy app's Game Page)
+if [ -n "${GAME_DISPLAY:-}" ] && [ -n "$PREV_APP" ] && [ "$PREV_APP" != "0" ] && [ "$PREV_APP" != "769" ]; then
+    sudo -u deck XDG_RUNTIME_DIR=/run/user/1000 XAUTHORITY="$XAUTH" DISPLAY=$GAME_DISPLAY xprop -root -f GAMESCOPE_EXTERNAL_OVERLAY 32c -set GAMESCOPE_EXTERNAL_OVERLAY 0 2>/dev/null
+    sudo -u deck XDG_RUNTIME_DIR=/run/user/1000 XAUTHORITY="$XAUTH" DISPLAY=$GAME_DISPLAY xprop -root -f GAMESCOPE_FOCUSED_APP_GFX 32c -set GAMESCOPE_FOCUSED_APP_GFX "$PREV_APP" 2>/dev/null
+    sudo -u deck XDG_RUNTIME_DIR=/run/user/1000 XAUTHORITY="$XAUTH" DISPLAY=$GAME_DISPLAY xprop -root -f GAMESCOPE_FOCUSED_APP 32c -set GAMESCOPE_FOCUSED_APP "$PREV_APP" 2>/dev/null
+fi
