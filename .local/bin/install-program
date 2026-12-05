@@ -7,12 +7,12 @@ emudeck)
     ;;
 
 extest)
-    rustup target add i686-unknown-linux-gnu
     cd "$PROJECT_DIR"
     git clone https://github.com/Supreeeme/extest.git &>/dev/null || true
     cd extest
     git pull 2>/dev/null
     cargo build --release
+    ./override_steam_desktop_file.sh
     ;;
 
 moonlight)
