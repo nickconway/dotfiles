@@ -6,7 +6,7 @@ if [[ ! -e ~/Desktop/steamdeck-dummy-app.desktop ]]; then
     exit 1
 fi
 
-DUMMY_ID="$(grep Exec=steam ~/Desktop/steamdeck-dummy-app.desktop | rev | cut -d '/' -f 1 | rev)"
+DUMMY_ID="$(grep Exec=steam /home/*/Desktop/steamdeck-dummy-app.desktop | rev | cut -d '/' -f 1 | rev)"
 
 # Find the XWayland display and XAUTHORITY cookie as the deck user
 XAUTH=$(find /run/user/1000/xauth_* 2>/dev/null | head -n 1)
