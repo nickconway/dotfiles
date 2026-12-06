@@ -13,8 +13,16 @@ if [[ $1 == "watch-steam" ]]; then
             if command -v cec-ctl &>/dev/null && [[ -n "$(cec-ctl -A)" ]]; then
                 cec-ctl --standby --to all
             fi
+
+            if pgrep --quiet start-hyprland; then
+                hyprctl dispatch 'hl.dsp.dpms("off")'
+            fi
         elif [[ -e /tmp/.steam-streaming ]]; then
             rm /tmp/.steam-streaming
+
+            if pgrep --quiet start-hyprland; then
+                hyprctl dispatch 'hl.dsp.dpms("on")'
+            fi
         fi
 
         sleep 5
