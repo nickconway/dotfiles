@@ -16,14 +16,14 @@ hl.workspace_rule({ workspace = "name:game", monitor = "1", default = false })
 local gameTimer = hl.timer(function()
     local ws = hl.get_active_workspace()
 
-    if ws == nil or ws.name ~= "game" or ws.is_empty then
+    if ws == nil or ws.name ~= "game" or not ws.is_empty then
         return
     end
 
     hl.timer(function()
         ws = hl.get_active_workspace()
 
-        if ws == nil or ws.name ~= "game" or ws.is_empty then
+        if ws == nil or ws.name ~= "game" or not ws.is_empty then
             return
         end
 

@@ -15,9 +15,10 @@ if [[ $1 == "watch-steam" ]]; then
             fi
 
             if pgrep --quiet start-hyprland; then
+                hyprctl dispatch 'hl.dsp.focus({ workspace = "name:game" })'
                 hyprctl dispatch 'hl.dsp.dpms({ action = "off" })'
             fi
-        elif [[ -e /tmp/.steam-streaming ]]; then
+        elif pactl -f json list sinks | jq -r '.[].description' | { ! grep -q 'Steam Streaming Playback'; } && [[ -e /tmp/.steam-streaming ]]; then
             rm /tmp/.steam-streaming
 
             if pgrep --quiet start-hyprland; then
