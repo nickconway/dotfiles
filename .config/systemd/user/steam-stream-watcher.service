@@ -1,0 +1,10 @@
+[Unit]
+Description=Steam Stream Watcher
+
+[Service]
+Type=simple
+ExecStart=bash -lc "%h/.local/bin/headless watch-steam"
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

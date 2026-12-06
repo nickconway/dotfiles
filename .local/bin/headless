@@ -16,6 +16,7 @@ if [[ $1 == "watch-steam" ]]; then
         elif [[ -e /tmp/.steam-streaming ]]; then
             rm /tmp/.steam-streaming
         fi
+
         sleep 5
     done
 elif [[ $1 == "do" ]]; then
