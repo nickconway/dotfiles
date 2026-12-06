@@ -5,7 +5,20 @@ WIDTH=${SUNSHINE_CLIENT_WIDTH:-3840}
 HEIGHT=${SUNSHINE_CLIENT_HEIGHT:-2160}
 FPS=${SUNSHINE_CLIENT_FPS:-120}
 
-if [[ $1 == "do" ]]; then
+if [[ $1 == "watch-steam" ]]; then
+    while true; do
+        if pactl -f json list sinks | jq -r '.[].description' | grep -q 'Steam Streaming Playback' && [[ ! -e /tmp/.steam-streaming ]]; then
+            touch /tmp/.steam-streaming
+
+            if command -v cec-ctl &>/dev/null && [[ -n "$(cec-ctl -A)" ]]; then
+                cec-ctl --standby --to all
+            fi
+        elif [[ -e /tmp/.steam-streaming ]]; then
+            rm /tmp/.steam-streaming
+        fi
+        sleep 5
+    done
+elif [[ $1 == "do" ]]; then
     touch /tmp/.inhibit-{lock,sleep}
 
     if pgrep --quiet qs; then
