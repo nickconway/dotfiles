@@ -15,13 +15,13 @@ if [[ $1 == "watch-steam" ]]; then
             fi
 
             if pgrep --quiet start-hyprland; then
-                hyprctl dispatch 'hl.dsp.dpms("off")'
+                hyprctl dispatch 'hl.dsp.dpms({ action = "off" })'
             fi
         elif [[ -e /tmp/.steam-streaming ]]; then
             rm /tmp/.steam-streaming
 
             if pgrep --quiet start-hyprland; then
-                hyprctl dispatch 'hl.dsp.dpms("on")'
+                hyprctl dispatch 'hl.dsp.dpms({ action = "on" })'
             fi
         fi
 
