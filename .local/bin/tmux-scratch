@@ -7,7 +7,7 @@ eval "$(
         "-g, --global: global=true" \
         "-w, --width: width='\$ARG'" \
         "-h, --height: height='\$ARG'" \
-        "--window: window=true" \
+        "-W, --window: window=true" \
         "-t, --title: title='\$ARG'" \
         "-f, --full: full=true" \
         -- \

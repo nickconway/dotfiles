@@ -669,16 +669,20 @@ function tu() {
         TS_FLAGS+=" --accept-dns=false"
     fi
 
-    echo "$TS_COMMAND $TS_FLAGS $@"
-    eval "$TS_COMMAND $TS_FLAGS $@"
+    echo "$TS_COMMAND $TS_FLAGS $*"
+    eval "$TS_COMMAND $TS_FLAGS $*"
 
     echo "$TS_COMMAND set --auto-update"
     eval "$TS_COMMAND set --auto-update"
 }
 
+function tmux-set-env() {
+    eval "tmux setenv -g $* \$$*"
+}
+
 alias talos-batch="kubectl get nodes -o wide | grep ' Ready' | awk '{print \$6}' | grep -v 'INTERNAL-IP' | xargs | sed 's/ /,/g' | xargs -I % talosctl -n %"
 
-alias v="$EDITOR"
+alias v='$EDITOR'
 
 function venv() {
     if [[ ! -e .venv ]]; then
