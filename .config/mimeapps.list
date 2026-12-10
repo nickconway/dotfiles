@@ -35,6 +35,7 @@ x-scheme-handler/openaction=opendeck-handler.desktop
 x-scheme-handler/streamdeck=opendeck-handler.desktop
 x-scheme-handler/discord=vesktop.desktop
 x-scheme-handler/net.thunderbird=userapp-Betterbird-SS01Y3.desktop
+video/quicktime=mpv.desktop
 
 [Added Associations]
 x-scheme-handler/mailto=userapp-Betterbird-YJFSY3.desktop;userapp-Betterbird-IRE6X3.desktop;userapp-Betterbird-14M7U3.desktop;userapp-Thunderbird Beta-UQFEP3.desktop;userapp-Thunderbird Beta-LQLHT2.desktop;
