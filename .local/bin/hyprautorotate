@@ -33,7 +33,7 @@ function rotate() {
             continue
         fi
 
-        if [[ "$NAME" == "Sunshine" ]]; then
+        if [[ "$NAME" == "Virtual" ]]; then
             continue
         fi
 

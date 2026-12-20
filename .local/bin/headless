@@ -36,17 +36,17 @@ elif [[ $1 == "do" ]]; then
     fi
 
     if pgrep --quiet start-hyprland; then
-        hyprctl monitors -j >/tmp/sunshine-monitors.json
+        hyprctl monitors -j >/tmp/stream-monitors.json
 
         hyprctl eval "$(
-            for m in $(hyprctl monitors -j | jq -r '.[] | .name' | grep -v Sunshine); do
+            for m in $(hyprctl monitors -j | jq -r '.[] | .name' | grep -v Virtual); do
                 echo "hl.monitor({ output = \"$m\", disabled = true })"
             done
 
-            echo "hl.monitor({ output = 'Sunshine', mode = '${WIDTH}x${HEIGHT}@${FPS}', scale = '1', disabled = false })"
-            echo 'hl.workspace_rule({ workspace = "name:game", monitor = "Sunshine", default = true })'
+            echo "hl.monitor({ output = 'Virtual', mode = '${WIDTH}x${HEIGHT}@${FPS}', scale = '1', disabled = false })"
+            echo 'hl.workspace_rule({ workspace = "name:game", monitor = "Virtual", default = true })'
 
-            echo 'if hl.get_workspace("name:game") then hl.dispatch(hl.dsp.workspace.move({ workspace = "name:game", monitor = "Sunshine" })) end'
+            echo 'if hl.get_workspace("name:game") then hl.dispatch(hl.dsp.workspace.move({ workspace = "name:game", monitor = "Virtual" })) end'
             echo 'hl.dsp.focus({ workspace = "name:game" })'
         )"
     fi
@@ -55,7 +55,7 @@ elif [[ $1 == "do" ]]; then
 
     if pidof hyprlock &>/dev/null; then
         kill -USR1 $(pidof hyprlock)
-        touch /tmp/.sunshine-lock
+        touch /tmp/.stream-lock
         LOCKED=true
     fi
 
@@ -72,7 +72,7 @@ elif [[ $1 == "do" ]]; then
         TIME_SINCE=$(($(date +%s) - LASTWAKE_DATE))
 
         if [[ $TIME_SINCE -lt 30 ]]; then
-            touch /tmp/.sunshine-suspend
+            touch /tmp/.stream-suspend
         fi
     fi
 elif [[ $1 == "undo" ]]; then
@@ -94,30 +94,30 @@ elif [[ $1 == "undo" ]]; then
                 scale = $scale
             })"
         done < <(
-            if [[ -e /tmp/sunshine-monitors.json ]]; then
-                jq -c '.[] | select(.disabled == false)' /tmp/sunshine-monitors.json
+            if [[ -e /tmp/stream-monitors.json ]]; then
+                jq -c '.[] | select(.disabled == false)' /tmp/stream-monitors.json
             fi
         )
 
-        hyprctl eval "hl.monitor({ output = 'Sunshine', disabled = true })"
+        hyprctl eval "hl.monitor({ output = 'Virtual', disabled = true })"
     fi
 
     if pgrep --quiet qs; then
         pkill -CONT qs
     fi
 
-    if [[ -e /tmp/.sunshine-lock ]]; then
-        rm /tmp/.sunshine-lock
+    if [[ -e /tmp/.stream-lock ]]; then
+        rm /tmp/.stream-lock
         loginctl lock-session
     fi
 
     yeetmousectl apply ~/.config/yeetmouse/$HOSTNAME
 
     rm -f /tmp/.inhibit-{lock,sleep}
-    rm -f /tmp/sunshine-monitors.json
+    rm -f /tmp/stream-monitors.json
 
-    if [[ -e /tmp/.sunshine-suspend ]]; then
-        rm /tmp/.sunshine-suspend
+    if [[ -e /tmp/.stream-suspend ]]; then
+        rm /tmp/.stream-suspend
         systemctl suspend
     fi
 fi

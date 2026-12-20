@@ -32,7 +32,6 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("_log notify mouse-battery")
     hl.exec_cmd("_log ups-commands")
 
-    hl.exec_cmd("hyprctl output create headless Sunshine")
     hl.exec_cmd("sunshine")
 
     hl.exec_cmd("hyprpm reload")
