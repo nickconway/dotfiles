@@ -26,3 +26,4 @@ https://github.com/ebenbruyns/junkstore
 https://github.com/moraroy/NonSteamLaunchersDecky
 https://github.com/Alyenax/GabeCubeAura
 https://git.ngram.ca/NG-SD-Plugins/Fantastic
+https://unom.io/pf-decky
