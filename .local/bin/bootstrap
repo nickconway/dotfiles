@@ -90,9 +90,9 @@ if command -v steamos-readonly &>/dev/null; then
         sudo-run tailscale set --auto-update
     fi
 
-    curl -fsSL https://raw.githubusercontent.com/moraroy/NonSteamLaunchers-On-Steam-Deck/main/NonSteamLaunchers.sh -o .local/bin/NSL
-    chmod +x .local/bin/NSL
-    NSL YouTube Crunchyroll &>/tmp/NSL.log
+    curl -fsSL https://raw.githubusercontent.com/moraroy/NonSteamLaunchers-On-Steam-Deck/main/NonSteamLaunchers.sh -o .local/bin/non-steam-launchers
+    chmod +x .local/bin/non-steam-launchers
+    non-steam-launchers YouTube Crunchyroll &>/tmp/non-steam-launchers.log
 
     if [[ ! -e $HOME/homebrew/services/PluginLoader ]]; then
         curl -fsSL https://github.com/SteamDeckHomebrew/decky-installer/releases/latest/download/install_prerelease.sh | sh
