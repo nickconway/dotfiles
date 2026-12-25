@@ -917,12 +917,12 @@
 	"group"
 	{
 		"id"		"68"
-		"mode"		"joystick_move"
+		"mode"		"dpad"
 		"name"		""
 		"description"		""
 		"inputs"
 		{
-			"click"
+            "dpad_north"
 			{
 				"activators"
 				{
@@ -930,7 +930,7 @@
 					{
 						"bindings"
 						{
-							"binding"		"key_press LEFT_SHIFT, , "
+							"binding"		"key_press W, , "
 						}
 					}
 				}
@@ -938,7 +938,55 @@
 				{
 				}
 			}
-			"edge"
+			"dpad_south"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+						"bindings"
+						{
+							"binding"		"key_press S, , "
+						}
+					}
+				}
+				"disabled_activators"
+				{
+				}
+			}
+			"dpad_east"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+						"bindings"
+						{
+							"binding"		"key_press D, , "
+						}
+					}
+				}
+				"disabled_activators"
+				{
+				}
+			}
+			"dpad_west"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+						"bindings"
+						{
+							"binding"		"key_press A, , "
+						}
+					}
+				}
+				"disabled_activators"
+				{
+				}
+			}
+			"click"
 			{
 				"activators"
 				{
