@@ -8,7 +8,7 @@
 	"progenitor"		""
     "url"		"template://controller_flick_stick_tap_hold_aim.vdf"
 	"export_type"		"template"
-	"controller_type"		"controller_triton"
+	"controller_type"		"controller_neptune"
 	"controller_caps"		"1097187327"
 	"major_revision"		"0"
 	"minor_revision"		"0"
