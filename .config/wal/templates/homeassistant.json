@@ -116,6 +116,14 @@
             {
                 "name": "office_flow_plus",
                 "color": [{color14.saturate(100).rgb}]
+            },
+            {
+                "name": "office_monitor_light_bar",
+                "color": [{color14.saturate(100).rgb}]
+            },
+            {
+                "name": "office_monitor_light_bar_ambient_light",
+                "color": [{color10.saturate(100).rgb}]
             }
         ]
     }
