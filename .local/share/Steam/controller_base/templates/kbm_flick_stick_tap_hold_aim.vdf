@@ -90,7 +90,7 @@
 					{
 						"bindings"
 						{
-							"binding"		"key_press F, , "
+							"binding"		"key_press Y, , "
 						}
 					}
 				}
@@ -106,7 +106,7 @@
 					{
 						"bindings"
 						{
-							"binding"		"key_press R, , "
+							"binding"		"key_press E, , "
 						}
 					}
 				}
@@ -1184,7 +1184,7 @@
 					{
 						"bindings"
 						{
-							"binding"		"key_press F, , "
+							"binding"		"key_press Y, , "
 						}
 					}
 				}
@@ -1200,7 +1200,7 @@
 					{
 						"bindings"
 						{
-							"binding"		"key_press R, , "
+							"binding"		"key_press E, , "
 						}
 					}
 				}
@@ -1873,7 +1873,7 @@
 					{
 						"bindings"
 						{
-							"binding"		"key_press Q, , "
+							"binding"		"key_press F, , "
 						}
 					}
 				}
@@ -2011,7 +2011,7 @@
 					{
 						"bindings"
 						{
-							"binding"		"key_press Q, , "
+							"binding"		"key_press F, , "
 						}
 					}
 				}

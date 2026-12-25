@@ -740,6 +740,9 @@ alias yls=$'yadm ls-files -s | grep -v \'^16\' | awk \'{print $4}\''
 
 function yec() {
     (
+        export GIT_DIR="$(yadm user-config -d)"
+        export GIT_WORK_TREE="$HOME"
+
         cd
         COMMANDS=()
 
