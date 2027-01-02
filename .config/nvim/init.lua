@@ -1,6 +1,6 @@
 if vim.fn.getcwd() == vim.fn.expand("~") then
-    vim.cmd("let $GIT_DIR = '" .. vim.trim(vim.fn.system("yadm user-config -d")) .. "'")
-    vim.cmd("let $GIT_WORK_TREE = '" .. vim.trim(vim.fn.system("yadm enter 'git config get core.worktree'")) .. "'")
+    vim.env.GIT_DIR = vim.trim(vim.fn.system("yadm user-config -d"))
+    vim.env.GIT_WORK_TREE = vim.trim(vim.fn.system("yadm enter 'git config get core.worktree'"))
 end
 
 -- Bootstrap lazy.nvim
