@@ -199,7 +199,7 @@ moondeck | moondeckbuddy)
         systemctl --user stop moondeckbuddy moondeckbuddy-gui-session
     fi
 
-    URL="$(curl -fsSL https://api.github.com/repos/FrogTheFrog/moondeck-buddy/releases | jq -r 'first.assets[] | select(.name | endswith("AppImage")) | .browser_download_url')"
+    URL="$(curl -fsSL https://api.github.com/repos/MoonDeckTeam/moondeck-buddy/releases | jq -r 'first.assets[] | select(.name | endswith("AppImage")) | .browser_download_url')"
     curl -fsSL -o $HOME/.local/bin/MoonDeckBuddy "$URL"
     cd $HOME/.local/bin
     chmod +x MoonDeckBuddy
@@ -207,6 +207,22 @@ moondeck | moondeckbuddy)
 
     if systemctl --user --no-pager list-unit-files | grep -q moondeckbuddy; then
         systemctl --user restart moondeckbuddy moondeckbuddy-gui-session
+    fi
+
+    FILE="$HOME/.config/sunshine/apps.json"
+    if [[ -e "$FILE" ]] && ! grep -q MoonDeckStream "$FILE"; then
+        jq '.apps += [{
+                        "auto-detach": false,
+                        "cmd": "'$HOME'/.local/bin/MoonDeckStream",
+                        "elevated": false,
+                        "exclude-global-prep-cmd": false,
+                        "exit-timeout": 5,
+                        "image-path": "",
+                        "name": "MoonDeckStream",
+                        "output": "",
+                        "wait-all": true
+            }]' "$FILE" >"$FILE.new"
+        mv "$FILE"{.new,}
     fi
     ;;
 
