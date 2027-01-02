@@ -1,3 +1,8 @@
+if vim.fn.getcwd() == vim.fn.expand("~") then
+    vim.cmd("let $GIT_DIR = '" .. vim.trim(vim.fn.system("yadm user-config -d")) .. "'")
+    vim.cmd("let $GIT_WORK_TREE = '" .. vim.trim(vim.fn.system("yadm enter 'git config get core.worktree'")) .. "'")
+end
+
 -- Bootstrap lazy.nvim
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 local is_installed = (vim.uv or vim.loop).fs_stat(lazypath)
@@ -8,7 +13,7 @@ if not is_installed then
     if vim.v.shell_error ~= 0 then
         vim.api.nvim_echo({
             { "Failed to clone lazy.nvim:\n", "ErrorMsg" },
-            { out, "WarningMsg" },
+            { out,                            "WarningMsg" },
             { "\nPress any key to exit..." },
         }, true, {})
         vim.fn.getchar()
